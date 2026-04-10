@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,#0f172a,#1e293b); /* fundo dark */
+}
+
+/* CONTAINER */
+.share-box{
+  position: relative;
+}
+
+/* BOTÃO */
+.btn-share{
+  background:#22c55e;
+  color:#fff;
+  height:50px;
+  width:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:40px;
+  cursor:pointer;
+  font-weight:500;
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+.btn-share:hover{
+  transform:scale(1.05);
+}
+
+/* TEXTO ALTERNATIVO */
+.btn-share::before{
+  content:"Fechar";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ef4444;
+  border-radius:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:0.3s;
+}
+
+/* CHECKBOX */
+#toggle{
+  display:none;
+}
+
+#toggle:checked + .btn-share::before{
+  opacity:1;
+}
+
+/* ICONES */
+.icons{
+  position:absolute;
+  top:-90px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#70a1e4;
+  padding:10px 15px;
+  border-radius:40px;
+  display:flex;
+  gap:15px;
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+}
+
+/* ABRIR */
+#toggle:checked ~ .icons{
+  opacity:1;
+  top:-70px;
+  pointer-events:auto;
+}
+
+/* SETINHA */
+.icons::before{
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  left:50%;
+  transform:translateX(-50%) rotate(45deg);
+  width:15px;
+  height:15px;
+  background:#1f2937;
+}
+
+/* LINKS */
+.icons a{
+  color:#94a3b8;
+  font-size:20px;
+  transition:0.3s;
+}
+
+.icons a:hover{
+  transform:translateY(-3px);
+}
+
+/* CORES INDIVIDUAIS */
+.icons a:nth-child(1):hover{ color:#25D366; } /* WhatsApp */
+.icons a:nth-child(2):hover{ color:#0A66C2; } /* LinkedIn */
+.icons a:nth-child(3):hover{ color:#fff; }    /* GitHub */
+.icons a:nth-child(4):hover{ color:#229ED9; } /* Telegram */
